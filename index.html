@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta name="description" content="孙明杨的 AI 影像作品集，收录完整短片、十秒影像和影片剧照。">
+  <title>孙明杨 · AI 影像作品集</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./catalog.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body id="top">
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="wordmark" href="#top" aria-label="孙明杨，返回首页"><span class="mark" aria-hidden="true">▶</span><span>SUN MINGYANG</span></a>
+      <nav aria-label="页面导航">
+        <a href="#top">首页</a>
+        <a href="#about">关于</a>
+        <a href="#featured">精选</a>
+        <a href="#archive">作品墙</a>
+      </nav>
+      <a class="outline-link" href="#featured">开始放映</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="site-title" data-tone="paper">
+      <div class="board-header"><span>孙明杨 / 影像工作台</span><span>短片与剧照</span></div>
+      <div class="shoot-note">
+        <h2>放映清单</h2>
+        <a href="#featured">完整短片<span>01 部</span></a>
+        <a href="#archive">十秒作品<span>20 部</span></a>
+      </div>
+      <div class="board-center">
+        <h1 id="site-title">AI 影像作品集</h1>
+        <div class="name-board" role="group" aria-label="孙明杨。点击换样式，拖动可移动。">
+          <button type="button" class="name-tile" data-face="0" aria-label="切换孙字样式">孙</button>
+          <button type="button" class="name-tile" data-face="1" aria-label="切换明字样式">明</button>
+          <button type="button" class="name-tile" data-face="2" aria-label="切换杨字样式">杨</button>
+        </div>
+        <p class="board-subtitle">AI 短片 · 十秒影像实验</p>
+        <a class="primary-link" href="#featured"><span aria-hidden="true">▶</span> 看精选</a>
+      </div>
+      <div class="board-film" aria-label="精选十秒短片">
+        <button type="button" class="frame-tile" data-hero="1" hidden><img alt="" width="640" height="360"><span></span></button>
+        <button type="button" class="frame-tile" data-hero="2" hidden><img alt="" width="640" height="360"><span></span></button>
+      </div>
+      <button type="button" class="lead-print" data-hero="0" hidden><img alt="" width="640" height="360"><span></span></button>
+      <div class="board-dock" role="group" aria-label="画布设置">
+        <span class="dock-hint">点击或拖动文字</span>
+        <div class="swatches" role="group" aria-label="画布配色">
+          <button type="button" data-tone-option="paper" aria-label="本白画布" aria-pressed="true"></button>
+          <button type="button" data-tone-option="lilac" aria-label="淡紫画布" aria-pressed="false"></button>
+          <button type="button" data-tone-option="lime" aria-label="浅绿画布" aria-pressed="false"></button>
+          <button type="button" data-tone-option="rose" aria-label="粉红画布" aria-pressed="false"></button>
+        </div>
+        <button type="button" id="board-frames" aria-pressed="true">剧照</button>
+        <button type="button" id="board-remix">重排</button>
+        <button type="button" id="board-undo" disabled>撤销</button>
+        <button type="button" id="board-reset">还原</button>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-copy">
+        <h2 id="about-title">你好，我是孙明杨</h2>
+        <p>我在浙江农林大学读硕士，用 AI 做图像和短片。这里收录一部完整短片，以及从人文、自然到天文的十秒影像实验。</p>
+      </div>
+      <figure class="about-frame">
+        <img src="./media/shot-08-still.jpg" alt="《一墨渡江》剧照" width="1280" height="720" loading="lazy">
+        <figcaption>一墨渡江 · 影片剧照</figcaption>
+      </figure>
+    </section>
+
+    <section class="featured" id="featured" aria-labelledby="screening-title">
+      <div class="section-heading">
+        <h2 id="screening-title">精选放映</h2>
+        <a href="#archive">浏览全部作品</a>
+      </div>
+      <div class="screening-layout">
+        <div class="screening-list" id="screening-list" role="group" aria-label="选择影片"></div>
+        <div class="feature-screen">
+          <div class="screen-media">
+            <button class="feature-poster" type="button" id="feature-play" aria-label="播放《如果那天》">
+              <img id="feature-image" alt="" width="1280" height="720">
+              <span class="play-bubble" aria-hidden="true">▶</span>
+            </button>
+            <video id="screen-video" controls playsinline preload="none" hidden></video>
+          </div>
+          <div class="feature-body">
+            <div><h3 id="feature-title">如果那天</h3><p class="feature-meta" id="feature-meta"></p></div>
+            <button class="text-link" type="button" id="feature-open">打开播放器</button>
+          </div>
+          <div class="screen-frames" id="screen-frames" role="group" aria-label="影片时间点"></div>
+          <p class="screen-error" id="screen-error" role="status" hidden>这段影片没有载入，请重新播放。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="archive" id="archive" aria-labelledby="archive-title">
+      <div class="archive-head">
+        <div>
+          <h2 id="archive-title">十秒影像墙</h2>
+          <p id="archive-count" aria-live="polite"></p>
+        </div>
+        <div class="medium" role="group" aria-label="浏览方式">
+          <button type="button" data-mode="film" aria-pressed="true">影片</button>
+          <button type="button" data-mode="still" aria-pressed="false">剧照</button>
+        </div>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="作品风格"></div>
+      <div class="gallery" id="gallery"></div>
+      <noscript><p>启用 JavaScript 后即可浏览并播放影片。</p></noscript>
+    </section>
+
+  </main>
+
+  <footer class="wrap footer"><span>孙明杨 · AI 影像作品集</span><a href="#top">返回顶部</a></footer>
+
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-inner">
+      <header class="viewer-head"><div><h2 id="viewer-title"></h2><p id="viewer-meta"></p></div><button id="viewer-close" type="button">关闭</button></header>
+      <div id="viewer-media" class="viewer-media"></div>
+      <p id="viewer-error" class="viewer-error" role="status" hidden></p>
+      <div class="viewer-nav"><button id="viewer-prev" type="button">上一部</button><button id="viewer-next" type="button">下一部</button></div>
+    </div>
+  </dialog>
+</body>
+</html>
